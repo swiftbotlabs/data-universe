@@ -237,9 +237,9 @@ class MinerScorer:
                     float(self.s3_boosts[uid]), s3_cred, od_component
                 )
 
-                # P2P cap: P2P can't exceed S3 + OD
+                # Pay the full P2P score, so miners that index more data are not held back by their S3 and OD score
                 service_component = s3_component + od_component
-                p2p_capped = min(p2p_component, service_component) if service_component > 0 else 0.0
+                p2p_capped = p2p_component if service_component > 0 else 0.0
 
                 capped_scores[uid] = p2p_capped + s3_component + od_component
 
